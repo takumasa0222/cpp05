@@ -1,0 +1,60 @@
+#include "./Bureaucrat.hpp"
+
+    Bureaucrat::Bureaucrat(std::string name, int grade) :name(name) , grade(grade){
+        if (getGrade() < kHighestGrade) { 
+            throw GradeTooHighException();
+        }
+        if (getGrade() > kLowestGrade) {
+            throw GradeTooLowException();
+        }
+    }
+
+
+    void Bureaucrat::setGrade(int grade) { 
+        this->grade = grade;
+    }
+    Bureaucrat::Bureaucrat(const Bureaucrat& source) : name(source.name), grade(source.grade) {}
+
+    Bureaucrat& Bureaucrat::operator=(const Bureaucrat& source) {
+        if (this == &source)
+            return *this;
+        this->grade = source.grade;
+        return *this;
+    }
+    Bureaucrat::~Bureaucrat() {
+    }
+
+    const std::string Bureaucrat::getName() const{
+        return name;
+    }
+
+    int Bureaucrat::getGrade() const{
+       return grade;
+    }
+
+    void Bureaucrat::incrementGrade() {
+        if (getGrade() <= kHighestGrade) { 
+            throw GradeTooHighException();
+        }
+        setGrade(getGrade() - 1);
+    }
+
+    void Bureaucrat::decrementGrade() {
+        if (getGrade() >= kLowestGrade) { 
+            throw GradeTooLowException();
+        }
+        setGrade(getGrade() + 1);
+    }
+
+    const char* Bureaucrat::GradeTooHighException::what() const throw() {
+        return "Grade is too high";
+    }
+
+    const char* Bureaucrat::GradeTooLowException::what() const throw() {
+        return "Grade is too low";
+    }
+
+    std::ostream& operator<<(std::ostream& os, const Bureaucrat& source) {
+        os << source.getName() << ", bureaucrat grade " << source.getGrade();
+        return os;
+    }
