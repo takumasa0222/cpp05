@@ -1,6 +1,11 @@
+#ifndef BUREAUCRAT_HPP
+#define BUREAUCRAT_HPP
 #include <string>
 #include <iostream>
 #include <exception>
+#include "Form.hpp"
+
+class Form;
 
 class Bureaucrat
 {
@@ -19,7 +24,7 @@ public:
     int getGrade() const;
     void incrementGrade();
     void decrementGrade();
-    void signForm() const;
+    void signForm(Form& form) const;
     class GradeTooHighException : public std::exception {
     public:
         const char* what() const throw();
@@ -33,3 +38,4 @@ public:
 };
 
 std::ostream& operator<<(std::ostream& os, const Bureaucrat& source);
+#endif

@@ -1,7 +1,12 @@
+#ifndef FORM_HPP
+#define FORM_HPP
+
 #include <string>
 #include <iostream>
 #include <exception>
 #include "Bureaucrat.hpp"
+
+class Bureaucrat;
 
 class Form
 {
@@ -19,11 +24,11 @@ public:
     Form& operator=(const Form& source);
     class GradeTooHighException : public std::exception {
     public:
-        const char* what() throw();
+        const char* what() const throw();
     };
     class GradeTooLowException : public std::exception {
     public:
-        const char* what() throw();
+        const char* what() const throw();
     };
     std::string getName() const;
     bool getIsSigned() const;
@@ -33,3 +38,5 @@ public:
 };
 
 std::ostream& operator<<(std::ostream& os, const Form& source);
+
+#endif

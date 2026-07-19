@@ -3,9 +3,9 @@
 Form::Form(std::string name, int requireGradeForSign, int requireGradeForExec) 
 : _name(name), _isSigned(false), _requireGradeForSign(requireGradeForSign), _requireGradeForExec(requireGradeForExec) 
 {
-    if (_requireGradeForSign < kHighestGrade || _requireGradeForExec < kLowestGrade)
+    if (_requireGradeForSign < kHighestGrade || _requireGradeForExec < kHighestGrade)
         throw GradeTooHighException();
-    if (_requireGradeForSign < kHighestGrade || _requireGradeForExec < kLowestGrade)
+    if (_requireGradeForSign > kLowestGrade || _requireGradeForExec > kLowestGrade)
         throw GradeTooLowException();
 }
 
@@ -21,11 +21,11 @@ Form& Form::operator=(const Form& source) {
     return *this;
 }
 
-const char* Form::GradeTooHighException::what() throw() {
+const char* Form::GradeTooHighException::what() const throw() {
     return "Grade is too high";
 }
 
-const char* Form::GradeTooLowException::what() throw() {
+const char* Form::GradeTooLowException::what() const throw() {
     return "Grade is too low";
 }
 
