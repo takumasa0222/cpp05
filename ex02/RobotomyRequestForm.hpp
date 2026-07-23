@@ -1,5 +1,5 @@
-#ifndef ROBOTOMY_REQUEST_FORM
-# define ROBOTOMY_REQUEST_FORM
+#ifndef ROBOTOMY_REQUEST_FORM_HPP
+# define ROBOTOMY_REQUEST_FORM_HPP
 
 #include "AForm.hpp"
 #include <cstdlib>
