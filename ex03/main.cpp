@@ -3,41 +3,32 @@
 #include "PresidentialPardonForm.hpp"
 #include "RobotomyRequestForm.hpp"
 #include "ShrubberyCreationForm.hpp"
+#include "Intern.hpp"
 
 #include <iostream>
-#include <cstdlib>
-#include <ctime>
 
 int main()
 {
-    std::srand(std::time(NULL));
-
-    Bureaucrat tsa("TestShrubberyA", 137);
-    Bureaucrat tsb("TestShrubberyB", 138);
-    Bureaucrat tsc("TestShrubberyC", 136);
-
-    Bureaucrat tra("TestRobotomyA", 45);
-    Bureaucrat trb("TestRobotomyB", 46);
-    Bureaucrat trc("TestRobotomyC", 44);
-
-    Bureaucrat tpa("TestPresidentialA", 5);
-    Bureaucrat tpb("TestPresidentialB", 6);
-    Bureaucrat tpc("TestPresidentialC", 4);
-
     std::cout << "==============================" << std::endl;
-    std::cout << " ShrubberyCreationForm tests" << std::endl;
+    std::cout << " Intern tests" << std::endl;
     std::cout << "==============================" << std::endl;
 
     // Shrubbery: success case
     try
     {
-        std::cout << "\n[OK] Shrubbery sign and execute" << std::endl;
-        ShrubberyCreationForm shrubberyForm("ShrubberyForm_OK");
-
-        std::cout << shrubberyForm << std::endl;
-        std::cout << tsa << std::endl;
-        tsa.signForm(shrubberyForm);
-        tsa.executeForm(shrubberyForm);
+        Intern someRandomIntern;
+        AForm* srf;
+        srf = someRandomIntern.makeForm("shrubbery creation", "home");
+        std::cout << *srf << std::endl;
+        AForm* rrf;
+        rrf = someRandomIntern.makeForm("robotomy requet", "roboto");
+        std::cout << *rrf << std::endl;
+        AForm* ppf;
+        ppf = someRandomIntern.makeForm("presidential pardon", "president");
+        std::cout << *ppf << std::endl;
+        AForm* failedf;
+        failedf = someRandomIntern.makeForm("do something", "president");
+        std::cout << *failedf << std::endl;
     }
     catch (const std::exception& e)
     {

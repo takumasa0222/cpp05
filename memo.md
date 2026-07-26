@@ -146,3 +146,56 @@ std::srand(std::time(NULL));
 これは、rand() は疑似乱数であり、seed の値をもとに決まった計算式で値を作成している。そのため、同じ seed からは同じ乱数列が出る。
 srand() は seed を設定する関数であり、rand()が使う乱数列の開始地点を設定するという意味。
 std::time(NULL)は、現在時刻を秒単位で返すため、同じ秒間で何度も呼んでも同じ値が返ってくる。
+
+## cpp ポインタ・配列のおさらい ##
+
+```cpp
+AForm* (Intern::*functions[3])(std::string) const
+```
+読む順番は下記
+functions[3]
+→ functions は 3 個の配列
+Intern::*
+→ 各要素は Intern のメンバへのポインタ
+(std::string)
+→ そのメンバは std::string を引数に取る関数
+const
+→ その関数は const メンバ関数
+AForm*
+→ 戻り値は AForm*
+
+```cpp
+int number[3]
+```
+上記は int の配列
+
+```cpp
+int* pointers[3];
+
+int a = 10;
+int b = 20;
+int c = 30;
+
+int* pointersex[3] = {&a, &b, &c};
+```
+int* を 3 こ持つ配列
+
+```cpp
+int addOne(int n)
+{
+    return n + 1;
+}
+```
+上記の関数へのポインタは下記のように示す
+```
+int (*func)(int);
+```
+-> 要素 は関数ポインター
+-> int の引数をとる。
+```
+int (*functions[3])(int);
+```
+-> 3 つの要素を持つ配列
+-> その各要素はポインタ
+-> そのポインタは int の引数をとる。
+-> functions は int を受け取り int を返す関数へのポインタを 3 つもつ配列
