@@ -5,9 +5,12 @@
 
 Intern::Intern(){};
 
-Intern::Intern(const Intern& source){};
+Intern::Intern(const Intern& source){
+    (void)source;
+};
 
 Intern& Intern::operator=(const Intern& source){
+    (void)source;
     return *this;
 };
 
